@@ -1,0 +1,92 @@
+@import './styles/design-system.css';
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 16px;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+  border-left: 1px solid rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 240, 255, 0.1);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* 3D Canvas Container */
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 5;
+  pointer-events: none; /* Let clicks pass through to standard HTML UI */
+  transition: opacity var(--transition-slow);
+}
+
+.canvas-container canvas {
+  pointer-events: auto; /* Allow interactions on the canvas meshes directly if needed */
+}
+
+/* Scroll Container */
+main {
+  position: relative;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Global Reset Tags */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--text-white);
+  margin: 0;
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 0 1rem 0;
+  font-size: 1.05rem;
+}
+
+a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  color: var(--text-white);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(0, 240, 255, 0.2);
+  color: var(--neon-cyan);
+}
